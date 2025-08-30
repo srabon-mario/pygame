@@ -3,7 +3,7 @@ from sys import exit
 from random import randint
 
 def display_score():
-    current_time = int(pygame.time.get_ticks()/200) - start_time
+    current_time = int(pygame.time.get_ticks()/1000) - start_time
     score_surface = test_font.render(f"SCORE- {current_time}",False,(64,64,64))
 
     score_rect = score_surface.get_rect(center =(380,30))
@@ -13,9 +13,10 @@ def display_score():
 def obstacle_movement(obstacle_list):
     if obstacle_list:
         for obstacle_rect in obstacle_list:
-            obstacle_rect.x -= 6
+            speed = 6 + score // 10    
+            obstacle_rect.x -= speed
 
-            if obstacle_rect.bottom == 350:
+            if obstacle_rect.bottom == 250:
                 screen.blit(enemy2_surface,obstacle_rect)
             elif obstacle_rect.bottom == 408 and obstacle_rect.width == enemy_surface.get_width():
                 screen.blit(enemy_surface, obstacle_rect)
@@ -30,10 +31,8 @@ def obstacle_movement(obstacle_list):
 def collision(player, obstacles):
     if obstacles:
         for obstacle_rect in obstacles:
-            if player.colliderect(obstacle_rect):
-            
+            if player.colliderect(obstacle_rect):         
                 if player.bottom <= obstacle_rect.top + 10:return True               
-                elif obstacle_rect.left <= player.left: return True
                 else:return False
     return True
 
@@ -115,7 +114,7 @@ while True:
         else:
             if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
                 game_active = True
-                start_time = int(pygame.time.get_ticks()/200) 
+                start_time = int(pygame.time.get_ticks()/1000) 
                 background_sound.stop()
 
 
@@ -125,7 +124,7 @@ while True:
             elif randint(0,2):
                 obstacle_rect_list.append(enemy3_surface.get_rect(bottomleft = (randint(950,1150),408)))
             else :
-                obstacle_rect_list.append(enemy2_surface.get_rect(bottomleft = (randint(900,1100),350)))
+                obstacle_rect_list.append(enemy2_surface.get_rect(bottomleft = (randint(900,1100),250)))
     
 
     if game_active:
